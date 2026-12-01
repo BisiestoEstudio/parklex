@@ -95,6 +95,23 @@ class Bis_Core_Taxonomy_Manager {
 				),
 			)
 		);
+
+		// Tag-like, no archive page: terms only carry a "link" ACF field.
+		register_taxonomy(
+			'product_tag',
+			'proyecto',
+			array(
+				'label'             => __( 'Product Tag', 'parklex-core' ),
+				'hierarchical'      => false,
+				'public'            => false,
+				'publicly_queryable' => false,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'show_in_nav_menus' => false,
+				'show_in_rest'      => true,
+				'rewrite'           => false,
+			)
+		);
 	}
 
 	private static function register_products_taxonomies() {
