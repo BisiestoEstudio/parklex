@@ -35,7 +35,18 @@ foreach ( array_keys( Bis_Theme_Projects_Archive::get_filters() ) as $filter_par
 		<form class="c-projects-archive__filters alignwide" method="GET" action="<?php echo esc_url( get_post_type_archive_link( 'proyecto' ) ); ?>" role="search">
 			<?php foreach ( Bis_Theme_Projects_Archive::get_filters() as $param => $filter ) : ?>
 				<?php
-				$terms = get_terms( array( 'taxonomy' => $filter['taxonomy'], 'hide_empty' => true ) );
+				// TODO: filtro desactivado temporalmente (ver Bis_Theme_Projects_Archive::get_filters()).
+				if ( ! empty( $filter['disabled'] ) ) {
+					continue;
+				}
+
+				$term_args = array( 'taxonomy' => $filter['taxonomy'], 'hide_empty' => true );
+
+				if ( isset( $filter['parent'] ) ) {
+					$term_args['parent'] = $filter['parent'];
+				}
+
+				$terms = get_terms( $term_args );
 
 				if ( empty( $terms ) || is_wp_error( $terms ) ) {
 					continue;

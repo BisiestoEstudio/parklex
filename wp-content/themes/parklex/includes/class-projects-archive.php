@@ -15,14 +15,19 @@ class Bis_Theme_Projects_Archive {
 			'filter_product'     => array(
 				'taxonomy' => 'products_type',
 				'label'    => __( 'Tipo de producto', 'parklex' ),
+				// TODO: reactivar (quitar 'disabled') cuando el cliente haya reetiquetado los proyectos.
+				'disabled' => true,
+				'parent'   => 0, // Only top-level terms (no parent) in the dropdown.
 			),
 			'filter_application' => array(
 				'taxonomy' => 'app',
 				'label'    => __( 'Aplicación', 'parklex' ),
+				'parent'   => 0, // Only top-level terms (no parent) in the dropdown.
 			),
 			'filter_work_type'   => array(
 				'taxonomy' => 'type_work',
 				'label'    => __( 'Tipo de obra', 'parklex' ),
+				'parent'   => 0, // Only top-level terms (no parent) in the dropdown.
 			),
 		);
 	}
@@ -45,6 +50,10 @@ class Bis_Theme_Projects_Archive {
 		$tax_query = array();
 
 		foreach ( self::get_filters() as $param => $filter ) {
+			if ( ! empty( $filter['disabled'] ) ) {
+				continue;
+			}
+
 			$term_id = isset( $_GET[ $param ] ) ? absint( $_GET[ $param ] ) : 0;
 
 			if ( ! $term_id ) {
